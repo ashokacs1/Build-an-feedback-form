@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Employee Feedback</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>Developer Pulse Survey</h1>
+            <p>Help us improve your engineering experience.</p>
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+        </header>
+
+        <form id="survey-form">
+            <section class="form-step" id="step-1">
+                <h2>1. Personal Info</h2>
+                <div class="form-group">
+                    <label for="name">Full Name (Optional)</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. Ada Lovelace">
+                </div>
+                <div class="form-group">
+                    <label for="role">Primary Role*</label>
+                    <select id="role" name="role" required>
+                        <option value="" disabled selected>Select your role</option>
+                        <option value="frontend">Frontend Engineer</option>
+                        <option value="backend">Backend Engineer</option>
+                        <option value="fullstack">Fullstack Engineer</option>
+                        <option value="devops">DevOps/SRE</option>
+                        <option value="qa">QA/Testing</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-step hidden" id="step-2">
+                <h2>2. The Tech Stack</h2>
+                <fieldset>
+                    <legend>How satisfied are you with our CI/CD pipeline?*</legend>
+                    <label><input type="radio" name="cicd" value="1" required> 1 (Frustrated)</label>
+                    <label><input type="radio" name="cicd" value="2"> 2</label>
+                    <label><input type="radio" name="cicd" value="3"> 3</label>
+                    <label><input type="radio" name="cicd" value="4"> 4</label>
+                    <label><input type="radio" name="cicd" value="5"> 5 (Delighted)</label>
+                </fieldset>
+            </section>
+
+            <section class="form-step hidden" id="step-3">
+                <h2>3. Workflow</h2>
+                <div class="form-group">
+                    <p>Do you have enough "Deep Work" time?</p>
+                    <label><input type="checkbox" name="deep-work" value="yes"> Yes, mostly</label>
+                </div>
+            </section>
+
+            <section class="form-step hidden" id="step-4">
+                <h2>4. Remote Setup</h2>
+                <div class="form-group">
+                    <label for="remote-days">Ideal in-office days per week:</label>
+                    <input type="number" id="remote-days" name="remote-days" min="0" max="5">
+                </div>
+            </section>
+
+            <section class="form-step hidden" id="step-5">
+                <h2>5. Anything else?</h2>
+                <div class="form-group">
+                    <label for="comments">The "Magic Wand" - What would you change?</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Be honest..."></textarea>
+                </div>
+                <button type="submit" id="submit-btn">Submit Feedback</button>
+            </section>
+
+            <div class="nav-buttons">
+                <button type="button" id="prev-btn" class="hidden">Previous</button>
+                <button type="button" id="next-btn">Next</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
